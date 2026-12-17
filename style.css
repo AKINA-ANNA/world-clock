@@ -1,0 +1,38 @@
+/* style.css */
+
+:root {
+    --bg-light: #f9fafb;
+    --bg-dark: #1e293b;
+    --text-light: #111827;
+    --text-dark: #f3f4f6;
+    --accent: #3b82f6;
+    --card-bg-light: #ffffff;
+    --card-bg-dark: #374151;
+}
+
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background-color:var(--bg-light);
+    color:var(--text-light);
+    transition:background-color .3s, color .3s;
+}
+body.dark {
+    background-color:var(--bg-dark);
+    color:var(--text-dark);
+}
+.top-bar {
+    display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:var(--accent); color:#fff;
+}
+.controls input {padding:.5rem .75rem; border:none; border-radius:4px; margin-right: .5rem;}
+#theme-toggle{background:rgba(255,255,255,.3);border:none;padding:.5rem 1rem;border-radius:4px;color:#fff;cursor:pointer;transition:background .2s;}
+#theme-toggle:hover{background:rgba(255,255,255,.5);} 
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:1rem 2rem;}
+.card{background:var(--card-bg-light);border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.15);padding:1.25rem;transition:transform .3s, background-color .3s;cursor:pointer;}
+body.dark .card{background:var(--card-bg-dark);} 
+.card:hover{transform:scale(1.02);} 
+.city-name{font-size:1.2rem;font-weight:bold;margin-bottom:.5rem;color:var(--accent);}
+.time{font-size:1.4rem;line-height:1.3;} .date{color:#555; margin-top:.25rem;} .tz{font-size:.9rem;color:#777;} .day-night{margin-top:.5rem;font-weight:bold;}
+.user-clock {background:#fff7e6;border-color:#f59e0b;}
+body.dark .user-clock{background:#1e293b;border-color:#fbbf24;}
+@media (max-width:600px){.top-bar{flex-direction:column;align-items:flex-start;} .controls{margin-top:.5rem;width:100%;} .controls input{width:70%} }
